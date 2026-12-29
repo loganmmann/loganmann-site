@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Log</title>
+<script>
+{
+  let theme = null;
+  try { theme = localStorage.getItem("triplog-theme"); } catch {}
+  if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="nm" href="#">LOGAN MANN</a>
+  <a class="tl" id="navCover" href="#" aria-current="page">Travel Photography</a>
+  <nav aria-label="Site">
+    <a id="navWork" href="#my-trips">My Work</a>
+    <a id="navTrip" href="#trip-log">Trip Log</a>
+    <a class="extra" href="#">About</a>
+    <a class="extra" href="#">Contact</a>
+    <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Light or dark mode">
+      <span class="sun"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg></span>
+      <span class="moon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/></svg></span>
+    </button>
+  </nav>
+  <i class="ind" aria-hidden="true"></i>
+</header>
+
+<section class="cover" id="cover" aria-label="Featured photos">
+  <div class="track"></div>
+  <button class="arr l" type="button" aria-label="Previous photo" hidden></button>
+  <button class="arr r" type="button" aria-label="Next photo" hidden></button>
+  <span class="loc" hidden></span>
+  <span class="cue" aria-hidden="true">Scroll<i></i></span>
+  <div class="dots" role="group" aria-label="Choose a photo" hidden></div>
+</section>
+
+<main class="page">
+  <section class="trips" id="my-trips" aria-labelledby="tripsTitle">
+    <div class="shead"><h2 id="tripsTitle">My Work</h2><span class="count num" id="count"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <div class="hero" id="trip-log">
+    <p class="eyebrow">Travel Photography</p>
+    <h1>Trip Log</h1>
+    <p class="intro">Browse photos from places around the world to discover where to go and get inspired.</p>
+  </div>
+
+  <section class="band" aria-labelledby="bandTitle">
+    <div class="map"><iframe src="/triplog/?embed" title="Map of the Trip Log cities" tabindex="-1" aria-hidden="true" inert></iframe></div>
+    <div class="panel">
+      <span class="k">Plan your next trip</span>
+      <h2 id="bandTitle">Find your next shot</h2>
+      <p>Browse real photos by city to get inspired, then plan the trip around the places you want to shoot.</p>
+      <a class="btn-map" href="/triplog/">Start planning <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
